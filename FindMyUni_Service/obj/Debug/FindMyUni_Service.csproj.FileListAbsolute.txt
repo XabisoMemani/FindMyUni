@@ -1,0 +1,7 @@
+C:\Users\xabis\Documents\Projects\FindMyUni\FindMyUni_Service\bin\FindMyUni_Service.dll.config
+C:\Users\xabis\Documents\Projects\FindMyUni\FindMyUni_Service\bin\FindMyUni_Service.dll
+C:\Users\xabis\Documents\Projects\FindMyUni\FindMyUni_Service\bin\FindMyUni_Service.pdb
+C:\Users\xabis\Documents\Projects\FindMyUni\FindMyUni_Service\obj\Debug\FindMyUni_Service.csproj.AssemblyReference.cache
+C:\Users\xabis\Documents\Projects\FindMyUni\FindMyUni_Service\obj\Debug\FindMyUni_Service.csproj.CoreCompileInputs.cache
+C:\Users\xabis\Documents\Projects\FindMyUni\FindMyUni_Service\obj\Debug\FindMyUni_Service.dll
+C:\Users\xabis\Documents\Projects\FindMyUni\FindMyUni_Service\obj\Debug\FindMyUni_Service.pdb

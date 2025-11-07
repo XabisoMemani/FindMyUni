@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Results - FindMyUni</title>
+    <!-- Google Fonts - Inter for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;550;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="public/images/general/YouPlusUniBlack.png"
+      type="image/png"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --black: rgb(0, 0, 0);
+        --gray: rgb(153, 153, 153);
+        --light-gray: rgb(245, 245, 245);
+        --white: rgb(255, 255, 255);
+        --border-gray: rgb(230, 230, 230);
+        --yellow: rgb(255, 220, 120);
+        --yellow-hover: rgb(255, 210, 90);
+        --green: rgb(200, 240, 200);
+        --green-hover: rgb(180, 230, 180);
+        --blue: rgb(200, 230, 255);
+        --blue-hover: rgb(180, 220, 245);
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        line-height: 1.6;
+        color: var(--black);
+        background: var(--white);
+      }
+
+      /* Fixed navbar to match index page positioning */
+      .navbar {
+        background: var(--white);
+        padding: 1.25rem 2rem;
+        border-bottom: 1px solid var(--border-gray);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .logo {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--black);
+        text-decoration: none;
+        letter-spacing: -0.02em;
+        margin-top: 0.2rem;
+      }
+
+      .user-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--light-gray);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .user-icon:hover {
+        background: var(--border-gray);
+      }
+
+      /* Completely reworked results page with card-based layout */
+      .results-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 3rem 2rem;
+      }
+
+      .results-header {
+        margin-bottom: 2rem;
+      }
+
+      .results-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--black);
+        margin-bottom: 0.5rem;
+        letter-spacing: -0.02em;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .results-subtitle {
+        font-size: 0.9375rem;
+        color: var(--gray);
+        font-weight: 400;
+      }
+      .results-top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+      }
+
+      /* Login Prompt */
+      .login-prompt {
+        background: linear-gradient(
+          135deg,
+          var(--light-gray) 0%,
+          var(--white) 100%
+        );
+        border: 1.5px solid var(--border-gray);
+        border-radius: 16px;
+        padding: 2.5rem;
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .login-prompt-title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--black);
+        margin-bottom: 0.5rem;
+        letter-spacing: -0.02em;
+      }
+
+      .login-prompt-text {
+        font-size: 0.8rem;
+        color: var(--gray);
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+      }
+
+      .login-prompt-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 0.5rem 1.25rem;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.8rem;
+        cursor: pointer;
+        border: none;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        letter-spacing: -0.01em;
+      }
+
+      .btn-primary {
+        background: var(--black);
+        color: var(--white);
+      }
+
+      .btn-primary:active {
+        transform: scale(0.98);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .btn-secondary {
+        background: var(--white);
+        color: var(--black);
+        border: 1.5px solid var(--black);
+      }
+
+      .btn-secondary:active {
+        background: var(--light-gray);
+        transform: scale(0.98);
+      }
+
+      /* Added filters and sorting controls */
+      .controls-section {
+        background: var(--white);
+        border: 1.5px solid var(--border-gray);
+        border-radius: 16px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .controls-row {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .control-group {
+        flex: 1;
+        min-width: 200px;
+      }
+
+      .control-label {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--black);
+        margin-bottom: 0.5rem;
+        display: block;
+      }
+
+      .control-input {
+        width: 100%;
+        padding: 0.625rem 0.875rem;
+        border: 1.5px solid var(--border-gray);
+        border-radius: 10px;
+        font-size: 0.875rem;
+        font-family: "Inter", sans-serif;
+        color: var(--black);
+        background: var(--white);
+        transition: border-color 0.3s;
+      }
+
+      .control-input:focus {
+        outline: none;
+        border-color: var(--gray);
+      }
+
+      /* Removed university grouping, made cards smaller for 4 per row */
+      .courses-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.25rem;
+        margin-bottom: 2rem;
+      }
+
+      /* Updated hover effects - no floating, just border and shadow */
+      .course-card {
+        background: var(--white);
+        border: 1.5px solid var(--border-gray);
+        border-radius: 16px;
+        padding: 1.5rem;
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+
+      .course-card:hover {
+        border-color: var(--black);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      }
+
+      .course-name {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--black);
+        letter-spacing: -0.01em;
+        margin-bottom: 0.5rem;
+        line-height: 1.3;
+      }
+
+      .course-university {
+        font-size: 0.8125rem;
+        color: var(--gray);
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+      }
+
+      .course-faculty {
+        font-size: 0.8125rem;
+        color: var(--gray);
+        margin-bottom: 0.875rem;
+        font-weight: 400;
+      }
+
+      .course-meta {
+        display: flex;
+        gap: 0.625rem;
+        margin-bottom: 0.875rem;
+        flex-wrap: wrap;
+      }
+
+      /* Added hover effect for APS badges */
+      .aps-badge {
+        background: var(--yellow);
+        padding: 0.375rem 0.75rem;
+        border-radius: 8px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--black);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        transition: background 0.3s;
+      }
+
+      .aps-badge:hover {
+        background: var(--yellow-hover);
+      }
+
+      .aps-badge.green {
+        background: var(--green);
+      }
+
+      .aps-badge.green:hover {
+        background: var(--green-hover);
+      }
+
+      .aps-badge.blue {
+        background: var(--blue);
+      }
+
+      .aps-badge.blue:hover {
+        background: var(--blue-hover);
+      }
+
+      .duration-badge {
+        background: var(--light-gray);
+        padding: 0.375rem 0.75rem;
+        border-radius: 8px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--black);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        transition: background 0.3s;
+      }
+
+      .duration-badge:hover {
+        background: var(--border-gray);
+      }
+
+      .key-subjects {
+        margin-bottom: 0.875rem;
+      }
+
+      .key-subjects-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--black);
+        margin-bottom: 0.25rem;
+      }
+
+      .key-subjects-list {
+        font-size: 0.8125rem;
+        color: var(--gray);
+        font-weight: 400;
+      }
+
+      .course-info-btn {
+        width: 100%;
+        padding: 0.625rem;
+        background: var(--white);
+        border: 1.5px solid var(--border-gray);
+        border-radius: 10px;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--black);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        transition: all 0.3s;
+      }
+
+      .course-info-btn:hover {
+        background: var(--light-gray);
+        border-color: var(--black);
+      }
+
+      /* Added pagination controls */
+      .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 2rem;
+        margin-bottom: 4rem;
+      }
+
+      .pagination-btn {
+        padding: 0.625rem 1rem;
+        border: 1.5px solid var(--border-gray);
+        border-radius: 10px;
+        background: var(--white);
+        color: var(--black);
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .pagination-btn:hover:not(:disabled) {
+        background: var(--light-gray);
+      }
+
+      .pagination-btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      .pagination-btn.active {
+        background: var(--black);
+        color: var(--white);
+        border-color: var(--black);
+      }
+
+      .pagination-info {
+        font-size: 0.875rem;
+        color: var(--gray);
+        padding: 0 1rem;
+      }
+
+      /* Added course information modal */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+
+      .modal.active {
+        display: flex;
+      }
+
+      .modal-content {
+        background: var(--white);
+        border-radius: 20px;
+        max-width: 700px;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+      }
+
+      .modal-content {
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none; /* IE 10+ */
+      }
+
+      .modal-content::-webkit-scrollbar {
+        display: none; /* Chrome, Safari, Edge */
+      }
+
+      .modal-header {
+        padding: 2rem 2rem 1.5rem;
+        border-bottom: 1px solid var(--border-gray);
+        position: sticky;
+        top: 0;
+        background: var(--white);
+        z-index: 1;
+        border-radius: 20px 20px 0 0;
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--light-gray);
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.3s;
+      }
+
+      .modal-close:hover {
+        background: var(--border-gray);
+      }
+
+      .modal-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--black);
+        letter-spacing: -0.02em;
+        margin-bottom: 0.5rem;
+        padding-right: 3rem;
+      }
+
+      .modal-university {
+        font-size: 0.9375rem;
+        color: var(--gray);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .modal-body {
+        padding: 2rem;
+      }
+
+      .modal-section {
+        margin-bottom: 2rem;
+      }
+
+      .modal-section:last-child {
+        margin-bottom: 0;
+      }
+
+      .modal-section-title {
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: var(--black);
+        margin-bottom: 1rem;
+        letter-spacing: -0.01em;
+      }
+
+      .modal-section-content {
+        font-size: 0.9375rem;
+        color: var(--black);
+        line-height: 1.6;
+      }
+
+      .requirements-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .requirement-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.875rem 1rem;
+        background: var(--light-gray);
+        border-radius: 10px;
+      }
+
+      .requirement-subject {
+        font-weight: 600;
+        color: var(--black);
+      }
+
+      .requirement-level {
+        font-size: 0.875rem;
+        color: var(--gray);
+      }
+
+      /* Added prospectus button to modal footer */
+      .modal-footer {
+        padding: 1.5rem 2rem;
+        border-top: 1px solid var(--border-gray);
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .modal-footer .btn {
+        flex: 1;
+        min-width: 150px;
+        padding: 0.625rem 1.25rem;
+        font-size: 0.8125rem;
+      }
+
+      .no-results {
+        background: var(--white);
+        border: 1.5px solid var(--border-gray);
+        border-radius: 16px;
+        padding: 3rem 2rem;
+        text-align: center;
+      }
+
+      .no-results-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+      }
+
+      .no-results-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--black);
+        margin-bottom: 0.5rem;
+        letter-spacing: -0.02em;
+      }
+
+      .no-results-text {
+        font-size: 0.9375rem;
+        color: var(--gray);
+        margin-bottom: 2rem;
+        line-height: 1.6;
+      }
+
+      .back-button {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        background: var(--white);
+        border: 1.5px solid var(--border-gray);
+        color: var(--black);
+        cursor: pointer;
+        transition: background 0.2s ease;
+      }
+
+      .back-button:hover {
+        background: var(--white);
+      }
+
+      @media (max-width: 768px) {
+        .results-title {
+          font-size: 1.5rem;
+        }
+
+        .courses-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .controls-row {
+          flex-direction: column;
+        }
+
+        .control-group {
+          width: 100%;
+        }
+
+        .modal-content {
+          max-height: 95vh;
+        }
+
+        .modal-header,
+        .modal-body,
+        .modal-footer {
+          padding: 1.5rem;
+        }
+
+        .modal-footer {
+          flex-direction: column;
+        }
+
+        .modal-footer .btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Updated navbar to match index page structure -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="logo">FindMyUni</a>
+
+        <div class="user-icon" onclick="window.location.href='login.html'">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+            <path
+              d="M10 10C12.7614 10 15 7.76142 15 5C15 2.23858 12.7614 0 10 0C7.23858 0 5 2.23858 5 5C5 7.76142 7.23858 10 10 10Z"
+              fill="#999"
+            />
+            <path
+              d="M10 12.5C5.16667 12.5 1.25 14.5833 1.25 17.0833V20H18.75V17.0833C18.75 14.5833 14.8333 12.5 10 12.5Z"
+              fill="#999"
+            />
+          </svg>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Results Container -->
+    <div class="results-container">
+      <div class="results-header">
+        <!-- Add back button -->
+
+        <div class="results-top-row">
+          <h1 class="results-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 14L21 9L12 4L3 9L12 14Z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M12 14L21 9V15L12 20L3 15V9L12 14Z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span id="resultsCount">Qualifying Courses (0)</span>
+          </h1>
+
+          <button
+            id="backButton"
+            class="btn btn-secondary back-button"
+            style="
+              padding: 0.5rem 1rem;
+              font-size: 0.8rem;
+              background: var(--white);
+              border: 1.5px solid var(--border-gray);
+            "
+            onclick="
+  if (window.history.length > 1) {
+    window.history.back();
+  } else {
+    window.location.href = 'index.html'; // or your homepage
+  }
+"
+          >
+            ← Back to Search
+          </button>
+        </div>
+
+        <p class="results-subtitle">
+          Based on your APS score and subject requirements
+        </p>
+      </div>
+
+      <!-- Added filtering and sorting controls -->
+      <div class="controls-section" id="controlsSection" style="display: none">
+        <div class="controls-row">
+          <div class="control-group">
+            <label class="control-label">Filter by University</label>
+            <select
+              class="control-input"
+              id="filterUniversity"
+              onchange="applyFilters()"
+            >
+              <option value="">All Universities</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label class="control-label">Filter by APS Range</label>
+            <select
+              class="control-input"
+              id="filterAPS"
+              onchange="applyFilters()"
+            >
+              <option value="">All APS Scores</option>
+              <option value="20-29">20-29</option>
+              <option value="30-35">30-35</option>
+              <option value="36-40">36-40</option>
+              <option value="41+">41+</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label class="control-label">Filter by Duration</label>
+            <select
+              class="control-input"
+              id="filterDuration"
+              onchange="applyFilters()"
+            >
+              <option value="">All Durations</option>
+              <option value="3">3 years</option>
+              <option value="4">4 years</option>
+              <option value="5">5+ years</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label class="control-label">Sort by</label>
+            <select class="control-input" id="sortBy" onchange="applyFilters()">
+              <option value="aps-asc">APS: Low to High</option>
+              <option value="aps-desc">APS: High to Low</option>
+              <option value="name-asc">Course Name: A-Z</option>
+              <option value="name-desc">Course Name: Z-A</option>
+              <option value="university-asc">University: A-Z</option>
+              <option value="duration-asc">Duration: Shortest First</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Removed university grouping, flat grid layout -->
+      <div class="courses-grid" id="coursesGrid"></div>
+
+      <!-- Added pagination controls -->
+      <div class="pagination" id="pagination" style="display: none"></div>
+
+      <!-- Moved login prompt to bottom after pagination -->
+      <div class="login-prompt" id="loginPrompt" style="display: none">
+        <h2 class="login-prompt-title">
+          Want to save your results and track your eligibility over time?
+        </h2>
+        <p class="login-prompt-text">
+          Create a free account to unlock personalized updates and save your
+          progress.
+        </p>
+        <div class="login-prompt-buttons">
+          <a href="register.html" class="btn btn-primary">Create Account</a>
+          <a href="login.html" class="btn btn-secondary">Sign In</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Added course information modal -->
+    <div class="modal" id="courseModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <button class="modal-close" onclick="closeModal()">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path
+                d="M12 4L4 12M4 4L12 12"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <div class="modal-university" id="modalUniversity"></div>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+        <!-- Added prospectus link to modal footer -->
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeModal()">
+            Close
+          </button>
+          <a
+            href="#"
+            class="btn btn-secondary"
+            id="modalProspectusBtn"
+            target="_blank"
+            >View Prospectus</a
+          >
+          <a href="#" class="btn btn-primary" id="modalVisitBtn" target="_blank"
+            >Visit Uni Website</a
+          >
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

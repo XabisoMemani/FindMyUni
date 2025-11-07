@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 10.625" name="FindMyUni_DataClasses">
+  <DataContextMoniker Name="/FindMyUni_DataClassesDataContext" />
+  <nestedChildShapes>
+    <classShape Id="03cddea2-ffaf-4e39-89ee-4a478282849e" absoluteBounds="3.5, 3.625, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/FindMyUni_DataClassesDataContext/UserSubjectMark" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ab5c7234-351f-47a4-a3e4-a73dc599e878" absoluteBounds="3.515, 4.085, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="7da36d4d-c532-4345-b1bc-4a779a1b19c0" absoluteBounds="3.75, 0.75, 2, 1.9631982421875">
+      <DataClassMoniker Name="/FindMyUni_DataClassesDataContext/Course" />
+      <nestedChildShapes>
+        <elementListCompartment Id="244b571a-50a5-4692-b661-62e5a00ff0ed" absoluteBounds="3.765, 1.21, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="9cc031a8-a9e1-4c56-80ca-896e1fe8de37" absoluteBounds="6.5, 2.25, 2, 1.7708968098958331">
+      <DataClassMoniker Name="/FindMyUni_DataClassesDataContext/Requirement" />
+      <nestedChildShapes>
+        <elementListCompartment Id="7afec679-22b0-4697-9f00-11a268cad376" absoluteBounds="6.515, 2.71, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="8d7d5aaf-0470-405e-a4dd-cd1e593cd0be" absoluteBounds="3.5, 8.375, 2, 1.9631982421875005">
+      <DataClassMoniker Name="/FindMyUni_DataClassesDataContext/ResetToken" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8c80b1b5-868b-4693-93f0-22645e4e9e23" absoluteBounds="3.515, 8.835, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="aaca2b10-c14d-4416-aef8-b5ee13cfc7a5" absoluteBounds="6.5, 4.875, 2, 1.7708968098958326">
+      <DataClassMoniker Name="/FindMyUni_DataClassesDataContext/SavedCourse" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f02cbd2e-3200-4826-b1b1-4434461a0a27" absoluteBounds="6.515, 5.335, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="01749c83-f60c-4775-aee2-d6756ef58dd0" absoluteBounds="1, 1, 2, 1.5785953776041668">
+      <DataClassMoniker Name="/FindMyUni_DataClassesDataContext/University" />
+      <nestedChildShapes>
+        <elementListCompartment Id="cd470f5a-1daf-4fce-9ea6-179195413ad6" absoluteBounds="1.0150000000000001, 1.46, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="7653d03b-092b-4def-8bd5-1ce5841c7552" absoluteBounds="0.75, 4.75, 2, 1.9631982421875005">
+      <DataClassMoniker Name="/FindMyUni_DataClassesDataContext/User" />
+      <nestedChildShapes>
+        <elementListCompartment Id="2ff6c8f9-7d6b-428f-8bdf-f8f4b093133b" absoluteBounds="0.765, 5.21, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(5.75 : 2.48159912109375); (6.5 : 2.48159912109375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/FindMyUni_DataClassesDataContext/Course/Course_Requirement" />
+      <nodes>
+        <classShapeMoniker Id="7da36d4d-c532-4345-b1bc-4a779a1b19c0" />
+        <classShapeMoniker Id="9cc031a8-a9e1-4c56-80ca-896e1fe8de37" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.65625 : 2.7131982421875); (5.65625 : 5.95599609375); (6.5 : 5.95599609375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/FindMyUni_DataClassesDataContext/Course/Course_SavedCourse" />
+      <nodes>
+        <classShapeMoniker Id="7da36d4d-c532-4345-b1bc-4a779a1b19c0" />
+        <classShapeMoniker Id="aaca2b10-c14d-4416-aef8-b5ee13cfc7a5" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(3 : 1.78929768880208); (3.75 : 1.78929768880208)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/FindMyUni_DataClassesDataContext/University/University_Course" />
+      <nodes>
+        <classShapeMoniker Id="01749c83-f60c-4775-aee2-d6756ef58dd0" />
+        <classShapeMoniker Id="7da36d4d-c532-4345-b1bc-4a779a1b19c0" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 4.97679768880208); (3.5 : 4.97679768880208)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/FindMyUni_DataClassesDataContext/User/User_UserSubjectMark" />
+      <nodes>
+        <classShapeMoniker Id="7653d03b-092b-4def-8bd5-1ce5841c7552" />
+        <classShapeMoniker Id="03cddea2-ffaf-4e39-89ee-4a478282849e" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(1.75 : 6.7131982421875); (1.75 : 9.35659912109375); (3.5 : 9.35659912109375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/FindMyUni_DataClassesDataContext/User/User_ResetToken" />
+      <nodes>
+        <classShapeMoniker Id="7653d03b-092b-4def-8bd5-1ce5841c7552" />
+        <classShapeMoniker Id="8d7d5aaf-0470-405e-a4dd-cd1e593cd0be" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 5.54854573567708); (5.57291666666667 : 5.54854573567708 : JumpStart); (5.73958333333333 : 5.54854573567708 : JumpEnd); (6.5 : 5.54854573567708)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/FindMyUni_DataClassesDataContext/User/User_SavedCourse" />
+      <nodes>
+        <classShapeMoniker Id="7653d03b-092b-4def-8bd5-1ce5841c7552" />
+        <classShapeMoniker Id="aaca2b10-c14d-4416-aef8-b5ee13cfc7a5" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

@@ -1,0 +1,14 @@
+
+# Ignore Visual Studio temp files
+.vs/
+*.suo
+*.user
+*.cache
+*.pdb
+*.vssscc
+*.vssscc
+*.dbmdl
+*.log
+*.vsidx
+*.bak
+*.tmp

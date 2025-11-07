@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FindMyUni - Your Path to University</title>
+
+    <!-- Google Fonts - Inter for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;550;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="public/images/general/YouPlusUniBlack.png"
+      type="image/png"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --black: rgb(0, 0, 0);
+        --gray: rgb(153, 153, 153);
+        --light-gray: rgb(245, 245, 245);
+        --white: rgb(255, 255, 255);
+        --border-gray: rgb(230, 230, 230);
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        line-height: 1.6;
+        color: var(--black);
+        overflow-x: hidden;
+        background: var(--white);
+      }
+
+      /* Navigation */
+      .navbar {
+        background: var(--white);
+        padding: 1.25rem 2rem;
+        border-bottom: 1px solid var(--border-gray);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      /* Logo */
+      .logo {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--black);
+        text-decoration: none;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+        margin-top: 0.2rem;
+      }
+
+      /* Nav Links */
+      .nav-center {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+        align-items: center;
+      }
+
+      .nav-links a {
+        color: var(--black);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.875rem;
+        letter-spacing: -0.01em;
+        position: relative;
+        transition: color 0.3s;
+      }
+
+      /* Changed hover effect from blue to underline */
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: var(--black);
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      /* Profile Icon */
+      .user-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--light-gray);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .user-icon:hover {
+        background: var(--border-gray);
+      }
+
+      /* Hamburger Menu */
+      .menu-toggle {
+        display: none;
+        flex-direction: column;
+        gap: 4px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        margin-right: 1rem;
+      }
+
+      .menu-toggle .bar {
+        width: 24px;
+        height: 2px;
+        background: var(--black);
+      }
+
+      /* Responsive */
+      @media (max-width: 960px) {
+        .nav-center {
+          position: static;
+          transform: none;
+        }
+
+        .nav-links {
+          display: none;
+          flex-direction: column;
+          gap: 1rem;
+          position: absolute;
+          top: 70px;
+          left: 0;
+          width: 100%;
+          background: var(--white);
+          padding: 1rem 2rem;
+          border-top: 1px solid var(--border-gray);
+        }
+
+        .nav-links.active {
+          display: flex;
+        }
+
+        .menu-toggle {
+          display: flex;
+        }
+      }
+
+      /* Hero Section */
+      /* Made hero full viewport height with centered content */
+      .hero {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+        background: var(--white);
+        padding: 2rem;
+      }
+
+      .hero-content {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      /* Using Inter Variable font with exact Framer styling */
+      .hero-title {
+        font-size: 40px;
+        font-weight: 700;
+        color: var(--black);
+        margin-bottom: 0.5rem;
+        letter-spacing: -0.04em;
+        line-height: 1em;
+        font-feature-settings: "cv01" on, "cv09" on, "cv11" on, "cv05" on,
+          "ss03" on;
+      }
+
+      .hero-subtitle {
+        font-size: 40px;
+        font-weight: 700;
+        color: var(--gray);
+        margin-bottom: 2rem;
+        letter-spacing: -0.04em;
+        line-height: 1em;
+        font-feature-settings: "cv01" on, "cv09" on, "cv11" on, "cv05" on,
+          "ss03" on;
+      }
+
+      /* Made description text much smaller */
+      .hero-description {
+        font-size: 0.95rem;
+        color: var(--gray);
+        margin-bottom: 2.5rem;
+        line-height: 1.5;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .cta-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 4rem;
+      }
+
+      /* Fixed button styling with proper centering and shadow effects */
+      .btn {
+        padding: 0.8rem 1.5rem;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        border: none;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        letter-spacing: -0.01em;
+      }
+
+      .btn-primary {
+        background: var(--black);
+        color: var(--white);
+      }
+
+      .btn-primary:active {
+        transform: scale(0.98);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .btn-secondary {
+        background: var(--white);
+        color: var(--black);
+        border: 1.5px solid var(--black);
+      }
+
+      .btn-secondary:active {
+        background: var(--light-gray);
+        transform: scale(0.98);
+      }
+
+      /* Added pulsing scroll indicator */
+      .scroll-indicator {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        transition: opacity 0.5s ease;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .scroll-indicator.visible {
+        animation: pulse 3s infinite;
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .scroll-arrow {
+        width: 24px;
+        height: 24px;
+        border-left: 2px solid var(--black);
+        border-bottom: 2px solid var(--black);
+        transform: rotate(-45deg);
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 0.3;
+          transform: translateX(-50%) translateY(0);
+        }
+
+        50% {
+          opacity: 1;
+          transform: translateX(-50%) translateY(10px);
+        }
+      }
+
+      /*Cursor*/
+      .cursor {
+        font-weight: 400;
+        font-size: 40px;
+        color: var(--gray);
+        margin-left: 2px;
+        opacity: 1;
+        animation: none;
+      }
+
+      .blink {
+        animation: blink-caret 1s step-end infinite;
+      }
+
+      @keyframes blink-caret {
+        0%,
+        100% {
+          opacity: 1;
+        }
+
+        50% {
+          opacity: 0;
+        }
+      }
+
+      /* Add Marks Section */
+      .add-marks {
+        padding: 5rem 2rem;
+        background: var(--white);
+      }
+
+      .section-container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .section-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--black);
+        text-align: center;
+        margin-bottom: 3rem;
+        letter-spacing: -0.02em;
+      }
+
+      .marks-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      /* Improved dropdown styling to look unified */
+      .subject-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+        background: var(--light-gray);
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--border-gray);
+        transition: all 0.3s;
+        margin-bottom: 0.5rem;
+      }
+
+      .subject-row:hover {
+        border-color: var(--gray);
+      }
+
+      .subject-row select {
+        padding: 1rem 1.25rem;
+        border: none;
+        background: transparent;
+        font-size: 0.9375rem;
+        font-family: "Inter", sans-serif;
+        color: var(--black);
+        cursor: pointer;
+        outline: none;
+        appearance: none;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+      }
+
+      /* Styled dropdown arrow properly */
+      .subject-row select:first-child {
+        border-right: 1px solid var(--border-gray);
+        background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23999999' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1.25rem center;
+        padding-right: 3rem;
+      }
+
+      .subject-row select:last-child {
+        background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23999999' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1.25rem center;
+        padding-right: 3rem;
+      }
+
+      .subject-row select:focus {
+        background-color: var(--white);
+      }
+
+      /* Styled dropdown options */
+      .subject-row select option {
+        padding: 0.5rem;
+        background: var(--white);
+        color: var(--black);
+      }
+
+      .submit-btn {
+        margin-top: 2rem;
+        padding: 1rem 2.5rem;
+        background: var(--black);
+        color: var(--white);
+        border: none;
+        border-radius: 20px;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        cursor: pointer;
+        align-self: center;
+        letter-spacing: -0.01em;
+        transition: all 0.3s ease;
+      }
+
+      .submit-btn:active {
+        transform: scale(0.98);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      /* How It Works Section */
+      /* Removed blue gradient background */
+      .how-it-works {
+        padding: 5rem 2rem;
+        background: linear-gradient(
+          to bottom,
+          rgb(253 253 253) 0%,
+          rgb(242 242 242) 100%
+        );
+        position: relative;
+      }
+
+      .steps-container {
+        max-width: 900px;
+        margin: 0 auto;
+        position: relative;
+      }
+
+      /* Changed progress line from blue to gray gradient */
+      .progress-line {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        width: 3px;
+        height: 0%;
+        background: linear-gradient(to bottom, var(--black), var(--gray));
+        transform: translateX(-50%);
+        transition: height 0.3s ease;
+        border-radius: 2px;
+      }
+
+      .step {
+        display: flex;
+        gap: 3rem;
+        margin-bottom: 4rem;
+        align-items: center;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease;
+      }
+
+      .step.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .step:nth-child(even) {
+        flex-direction: row-reverse;
+      }
+
+      .step-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.75rem;
+        border: 2px solid var(--border-gray);
+        flex-shrink: 0;
+        position: relative;
+        z-index: 2;
+        transition: all 0.3s;
+      }
+
+      .step-icon:hover {
+        animation: writeMotion 1s infinite;
+      }
+
+      /* Changed active state from blue to black */
+      .step.active .step-icon {
+        background: var(--white);
+        transform: scale(1.05);
+      }
+
+      .step-content {
+        flex: 1;
+        background: var(--white);
+        padding: 1.75rem;
+        border-radius: 16px;
+        border: 1px solid var(--border-gray);
+      }
+
+      .step-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--black);
+        margin-bottom: 0.5rem;
+        letter-spacing: -0.02em;
+      }
+
+      .step-description {
+        color: var(--gray);
+        line-height: 1.6;
+        font-size: 0.9375rem;
+      }
+
+      .youtube-cta {
+        text-align: center;
+        margin-top: 3rem;
+      }
+
+      /* Changed YouTube button from bright red to darker shade */
+      .youtube-btn {
+        background: var(--black);
+        color: var(--white);
+        padding: 0.875rem 2rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9375rem;
+        display: inline-block;
+        transition: all 0.3s ease;
+        letter-spacing: -0.01em;
+      }
+
+      .youtube-btn:active {
+        transform: scale(0.98);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      /* FAQ Section */
+      .faq {
+        padding: 5rem 2rem;
+        background: var(--white);
+      }
+
+      .faq-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .faq-image {
+        text-align: center;
+      }
+
+      /* Using provided FAQ illustration */
+      .faq-image img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 16px;
+      }
+
+      .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .faq-item {
+        background: var(--white);
+        border: 1.5px solid var(--border-gray);
+        border-radius: 12px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+
+      /* Changed active state from blue to black */
+      .faq-item.active {
+        border-color: var(--black);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+
+      .faq-question {
+        padding: 1.25rem 1.5rem;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        font-size: 0.9375rem;
+        color: var(--black);
+        transition: all 0.3s;
+        letter-spacing: -0.01em;
+      }
+
+      .faq-item.active .faq-question {
+        color: var(--black);
+      }
+
+      .faq-icon {
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.3s ease;
+        flex-shrink: 0;
+      }
+
+      .faq-item.active .faq-icon {
+        transform: rotate(180deg);
+      }
+
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+        padding: 0 1.5rem;
+        color: var(--gray);
+        line-height: 1.6;
+        font-size: 0.9375rem;
+      }
+
+      .faq-item.active .faq-answer {
+        max-height: 500px;
+        padding: 0 1.5rem 1.25rem 1.5rem;
+      }
+
+      /* Contact Section */
+      /* Simplified contact section with just email and phone */
+      .contact {
+        padding: 5rem 2rem;
+        background: var(--light-gray);
+      }
+
+      .contact-container {
+        max-width: 600px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .contact-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--black);
+        margin-bottom: 1rem;
+        letter-spacing: -0.02em;
+      }
+
+      .contact-subtitle {
+        font-size: 0.9rem;
+        color: var(--gray);
+        margin-bottom: 3rem;
+      }
+
+      .contact-info {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        justify-content: center;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.25rem 2rem;
+        background: var(--white);
+        border-radius: 12px;
+        border: 1px solid var(--border-gray);
+        min-width: 350px;
+      }
+
+      .contact-icon {
+        width: 40px;
+        height: 40px;
+        background: var(--light-gray);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .contact-details {
+        text-align: left;
+        flex: 1;
+      }
+
+      .contact-details h3 {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--gray);
+        margin-bottom: 0.25rem;
+        letter-spacing: -0.01em;
+      }
+
+      .contact-details p {
+        font-size: 0.9rem;
+        font-weight: 400;
+        color: var(--black);
+        letter-spacing: -0.01em;
+      }
+
+      .contact-details a {
+        font-size: 0.9rem;
+        font-weight: 400;
+        color: var(--black);
+        letter-spacing: -0.01em;
+        text-decoration: none;
+      }
+
+      .contact-details a:hover {
+        cursor: pointer;
+      }
+
+      /* Newsletter Section */
+      .newsletter {
+        padding: 5rem 2rem;
+        background: var(--white);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      /* Container */
+      .newsletter-container {
+        width: 100%;
+        max-width: 600px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* Headings */
+      .newsletter-title,
+      .newsletter-subtitle {
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1em;
+        font-feature-settings: "cv01" on, "cv09" on, "cv11" on, "cv05" on,
+          "ss03" on;
+        margin-bottom: 0.5rem;
+      }
+
+      .newsletter-title {
+        color: var(--black);
+      }
+
+      .newsletter-subtitle {
+        color: var(--gray);
+        margin-bottom: 2rem;
+      }
+
+      /* Form Layout */
+      .newsletter-form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      /* Input Field — Framer mimic */
+      .newsletter-input {
+        width: 240px;
+        height: 40px;
+        padding: 12px;
+        font-family: "Inter", sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        font-style: normal;
+        color: #000;
+        font-feature-settings: "cv11" on, "cv05" on;
+        letter-spacing: 0em;
+        line-height: 1.2em;
+        text-align: left;
+        background: transparent;
+        border: none;
+        border-radius: 10px;
+        overflow: hidden;
+        outline: none;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        transition: border 0.3s ease;
+        background-color: #eee;
+      }
+
+      .newsletter-input:focus {
+        border: 2px solid #ddd;
+      }
+
+      /* Button — Framer mimic */
+      .newsletter-btn {
+        width: 240px;
+        height: 40px;
+        background-color: #000;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: "Inter", sans-serif;
+        letter-spacing: -0.01em;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        padding: 0;
+      }
+
+      .newsletter-btn:active {
+        transform: scale(0.98);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Footer */
+      /* Improved footer styling with smaller fonts */
+      .footer {
+        background: var(--black);
+        color: var(--white);
+        padding: 3rem 2rem 1.5rem;
+      }
+
+      .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 3rem;
+        margin-bottom: 2rem;
+      }
+
+      .footer-logo {
+        font-size: 1.125rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        letter-spacing: -0.02em;
+      }
+
+      .footer-description {
+        opacity: 0.7;
+        line-height: 1.6;
+        font-size: 0.875rem;
+      }
+
+      .footer-section h3 {
+        margin-bottom: 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .footer-links {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.625rem;
+      }
+
+      .footer-links a {
+        color: var(--white);
+        text-decoration: none;
+        opacity: 0.7;
+        transition: opacity 0.3s;
+        font-size: 0.875rem;
+      }
+
+      .footer-links a:hover {
+        opacity: 1;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        opacity: 0.6;
+        font-size: 0.8125rem;
+      }
+
+      @media (max-width: 600px) {
+        .contact-info {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hero-title,
+        .hero-subtitle {
+          font-size: 32px;
+        }
+
+        .cursor {
+          font-size: 30px;
+        }
+
+        .faq-container {
+          grid-template-columns: 1fr;
+        }
+
+        .faq-image {
+          order: -1;
+        }
+
+        .footer-container {
+          grid-template-columns: 1fr;
+        }
+
+        .step {
+          flex-direction: column !important;
+          text-align: center;
+        }
+
+        .progress-line {
+          display: none;
+        }
+
+        .contact-item {
+          min-width: auto;
+          width: 100%;
+        }
+
+        .newsletter-form {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="#home" class="logo">FindMyUni</a>
+
+        <div class="nav-center">
+          <button class="menu-toggle" aria-label="Toggle menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </button>
+
+          <ul class="nav-links">
+            <li><a href="#add-marks">ADD SUBJECTS</a></li>
+            <li><a href="#how-it-works">HOW IT WORKS</a></li>
+            <li><a href="#faq">FAQS</a></li>
+            <li><a href="#contact">CONTACT</a></li>
+            <li><a href="#about">ABOUT US</a></li>
+          </ul>
+        </div>
+
+        <div class="user-icon">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+            <path
+              d="M10 10C12.7614 10 15 7.76142 15 5C15 2.23858 12.7614 0 10 0C7.23858 0 5 2.23858 5 5C5 7.76142 7.23858 10 10 10Z"
+              fill="#999"
+            />
+            <path
+              d="M10 12.5C5.16667 12.5 1.25 14.5833 1.25 17.0833V20H18.75V17.0833C18.75 14.5833 14.8333 12.5 10 12.5Z"
+              fill="#999"
+            />
+          </svg>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">Find My Uni</h1>
+        <!-- <p class="hero-subtitle">Your Path to University</p> -->
+        <p class="hero-subtitle">
+          <span id="typewriter"></span><span class="cursor">|</span>
+        </p>
+        <p class="hero-description">
+          Search and compare top universities, degrees, and funding in South
+          Africa. Input your marks and subjects to discover which programs you
+          qualify for and navigate your academic future with confidence.
+        </p>
+        <div class="cta-buttons">
+          <a href="#add-marks" class="btn btn-primary">Get Started</a>
+          <a href="#how-it-works" class="btn btn-secondary">Learn More</a>
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <a href="#add-marks">
+          <div class="scroll-arrow"></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Add Marks Section -->
+    <section id="add-marks" class="add-marks">
+      <div class="section-container">
+        <h2 class="section-title">Add Your Marks</h2>
+        <form class="marks-form" id="marksForm">
+          <div class="subject-row">
+            <select name="home-language" required>
+              <option value="">Select Home Language</option>
+              <option value="Afrikaans">Afrikaans HL</option>
+              <option value="English">English HL</option>
+              <option value="isiNdebele">isiNdebele HL</option>
+              <option value="isiXhosa">isiXhosa HL</option>
+              <option value="isiZulu">isiZulu HL</option>
+              <option value="Sepedi">Sepedi HL</option>
+              <option value="Sesotho">Sesotho HL</option>
+              <option value="Setswana">Setswana HL</option>
+              <option value="Siswati">Siswati HL</option>
+              <option value="Xitshonga">Xitshonga HL</option>
+              <option value="Other">Other</option>
+            </select>
+            <select name="home-language-mark" required>
+              <option value="">Select Your Mark</option>
+              <option value="7">Level 7 (80-100%)</option>
+              <option value="6">Level 6 (70-79%)</option>
+              <option value="5">Level 5 (60-69%)</option>
+              <option value="4">Level 4 (50-59%)</option>
+              <option value="3">Level 3 (40-49%)</option>
+              <option value="2">Level 2 (30-39%)</option>
+              <option value="1">Level 1 (0-29%)</option>
+            </select>
+          </div>
+
+          <div class="subject-row">
+            <select name="first-additional" required>
+              <option value="">Select First Additional Language</option>
+              <option value="Afrikaans">Afrikaans FAL</option>
+              <option value="English">English FAL</option>
+              <option value="isiNdebele">isiNdebele FAL</option>
+              <option value="isiXhosa">isiXhosa FAL</option>
+              <option value="isiZulu">isiZulu FAL</option>
+              <option value="Sepedi">Sepedi FAL</option>
+              <option value="Sesotho">Sesotho FAL</option>
+              <option value="Setswana">Setswana FAL</option>
+              <option value="Siswati">Siswati FAL</option>
+              <option value="Xitshonga">Xitshonga FAL</option>
+              <option value="Other">Other</option>
+            </select>
+            <select name="first-additional-mark" required>
+              <option value="">Select Your Mark</option>
+              <option value="7">Level 7 (80-100%)</option>
+              <option value="6">Level 6 (70-79%)</option>
+              <option value="5">Level 5 (60-69%)</option>
+              <option value="4">Level 4 (50-59%)</option>
+              <option value="3">Level 3 (40-49%)</option>
+              <option value="2">Level 2 (30-39%)</option>
+              <option value="1">Level 1 (0-29%)</option>
+            </select>
+          </div>
+
+          <div class="subject-row">
+            <select name="mathematics" required>
+              <option value="">Select Mathematics</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Mathematical Literacy">Maths Literacy</option>
+              <option value="Technical Mathematics">
+                Technical Mathematics
+              </option>
+            </select>
+            <select name="mathematics-mark" required>
+              <option value="">Select Your Mark</option>
+              <option value="7">Level 7 (80-100%)</option>
+              <option value="6">Level 6 (70-79%)</option>
+              <option value="5">Level 5 (60-69%)</option>
+              <option value="4">Level 4 (50-59%)</option>
+              <option value="3">Level 3 (40-49%)</option>
+              <option value="2">Level 2 (30-39%)</option>
+              <option value="1">Level 1 (0-29%)</option>
+            </select>
+          </div>
+
+          <div class="subject-row">
+            <select name="subject-1" required>
+              <option value="">Select Subject 1</option>
+              <option value="Accounting">Accounting</option>
+              <option value="Agricultural Management">
+                Agricultural Management
+              </option>
+              <option value="Agricultural Sciences">
+                Agricultural Sciences
+              </option>
+              <option value="Agricultural Technology">
+                Agricultural Technology
+              </option>
+              <option value="Business Studies">Business Studies</option>
+              <option value="Civil Technology">Civil Technology</option>
+              <option value="Computer Applications Technology">
+                Computer Applications Technology
+              </option>
+              <option value="Consumer Studies">Consumer Studies</option>
+              <option value="Dance Studies">Dance Studies</option>
+              <option value="Design">Design</option>
+              <option value="Dramatic Arts">Dramatic Arts</option>
+              <option value="Economics">Economics</option>
+              <option value="Electrical Technology">
+                Electrical Technology
+              </option>
+              <option value="Engineering Graphic and Design">
+                Engineering Graphic and Design
+              </option>
+              <option value="Geography">Geography</option>
+              <option value="History">History</option>
+              <option value="Hospitality Studies">Hospitality Studies</option>
+              <option value="Infomation Technology">
+                Infomation Technology
+              </option>
+              <option value="Life Sciences">Life Sciences</option>
+              <option value="Marine Sciences">Marine Sciences</option>
+              <option value="Mechanical Technology">
+                Mechanical Technology
+              </option>
+              <option value="Music">Music</option>
+              <option value="Physical Sciences">Physical Sciences</option>
+              <option value="Religion Studies">Religion Studies</option>
+              <option value="Technical Sciences">Technical Sciences</option>
+              <option value="Tourism">Tourism</option>
+              <option value="Visual Arts">Visual Arts</option>
+              <option value="Other">Other</option>
+            </select>
+            <select name="subject-1-mark" required>
+              <option value="">Select Your Mark</option>
+              <option value="7">Level 7 (80-100%)</option>
+              <option value="6">Level 6 (70-79%)</option>
+              <option value="5">Level 5 (60-69%)</option>
+              <option value="4">Level 4 (50-59%)</option>
+              <option value="3">Level 3 (40-49%)</option>
+              <option value="2">Level 2 (30-39%)</option>
+              <option value="1">Level 1 (0-29%)</option>
+            </select>
+          </div>
+
+          <div class="subject-row">
+            <select name="subject-2" required>
+              <option value="">Select Subject 2</option>
+              <option value="Accounting">Accounting</option>
+              <option value="Agricultural Management">
+                Agricultural Management
+              </option>
+              <option value="Agricultural Sciences">
+                Agricultural Sciences
+              </option>
+              <option value="Agricultural Technology">
+                Agricultural Technology
+              </option>
+              <option value="Business Studies">Business Studies</option>
+              <option value="Civil Technology">Civil Technology</option>
+              <option value="Computer Applications Technology">
+                Computer Applications Technology
+              </option>
+              <option value="Consumer Studies">Consumer Studies</option>
+              <option value="Dance Studies">Dance Studies</option>
+              <option value="Design">Design</option>
+              <option value="Dramatic Arts">Dramatic Arts</option>
+              <option value="Economics">Economics</option>
+              <option value="Electrical Technology">
+                Electrical Technology
+              </option>
+              <option value="Engineering Graphic and Design">
+                Engineering Graphic and Design
+              </option>
+              <option value="Geography">Geography</option>
+              <option value="History">History</option>
+              <option value="Hospitality Studies">Hospitality Studies</option>
+              <option value="Infomation Technology">
+                Infomation Technology
+              </option>
+              <option value="Life Sciences">Life Sciences</option>
+              <option value="Marine Sciences">Marine Sciences</option>
+              <option value="Mechanical Technology">
+                Mechanical Technology
+              </option>
+              <option value="Music">Music</option>
+              <option value="Physical Sciences">Physical Sciences</option>
+              <option value="Religion Studies">Religion Studies</option>
+              <option value="Technical Sciences">Technical Sciences</option>
+              <option value="Tourism">Tourism</option>
+              <option value="Visual Arts">Visual Arts</option>
+              <option value="Other">Other</option>
+            </select>
+            <select name="subject-2-mark" required>
+              <option value="">Select Your Mark</option>
+              <option value="7">Level 7 (80-100%)</option>
+              <option value="6">Level 6 (70-79%)</option>
+              <option value="5">Level 5 (60-69%)</option>
+              <option value="4">Level 4 (50-59%)</option>
+              <option value="3">Level 3 (40-49%)</option>
+              <option value="2">Level 2 (30-39%)</option>
+              <option value="1">Level 1 (0-29%)</option>
+            </select>
+          </div>
+
+          <div class="subject-row">
+            <select name="subject-3" required>
+              <option value="">Select Subject 3</option>
+              <option value="Accounting">Accounting</option>
+              <option value="Agricultural Management">
+                Agricultural Management
+              </option>
+              <option value="Agricultural Sciences">
+                Agricultural Sciences
+              </option>
+              <option value="Agricultural Technology">
+                Agricultural Technology
+              </option>
+              <option value="Business Studies">Business Studies</option>
+              <option value="Civil Technology">Civil Technology</option>
+              <option value="Computer Applications Technology">
+                Computer Applications Technology
+              </option>
+              <option value="Consumer Studies">Consumer Studies</option>
+              <option value="Dance Studies">Dance Studies</option>
+              <option value="Design">Design</option>
+              <option value="Dramatic Arts">Dramatic Arts</option>
+              <option value="Economics">Economics</option>
+              <option value="Electrical Technology">
+                Electrical Technology
+              </option>
+              <option value="Engineering Graphic and Design">
+                Engineering Graphic and Design
+              </option>
+              <option value="Geography">Geography</option>
+              <option value="History">History</option>
+              <option value="Hospitality Studies">Hospitality Studies</option>
+              <option value="Infomation Technology">
+                Infomation Technology
+              </option>
+              <option value="Life Sciences">Life Sciences</option>
+              <option value="Marine Sciences">Marine Sciences</option>
+              <option value="Mechanical Technology">
+                Mechanical Technology
+              </option>
+              <option value="Music">Music</option>
+              <option value="Physical Sciences">Physical Sciences</option>
+              <option value="Religion Studies">Religion Studies</option>
+              <option value="Technical Sciences">Technical Sciences</option>
+              <option value="Tourism">Tourism</option>
+              <option value="Visual Arts">Visual Arts</option>
+              <option value="Other">Other</option>
+            </select>
+            <select name="subject-3-mark" required>
+              <option value="">Select Your Mark</option>
+              <option value="7">Level 7 (80-100%)</option>
+              <option value="6">Level 6 (70-79%)</option>
+              <option value="5">Level 5 (60-69%)</option>
+              <option value="4">Level 4 (50-59%)</option>
+              <option value="3">Level 3 (40-49%)</option>
+              <option value="2">Level 2 (30-39%)</option>
+              <option value="1">Level 1 (0-29%)</option>
+            </select>
+          </div>
+
+          <div class="subject-row">
+            <select name="life-orientation" required>
+              <option value="LO">Life Orientation</option>
+            </select>
+            <select name="life-orientation-mark" required>
+              <option value="">Select Your Mark</option>
+              <option value="7">Level 7 (80-100%)</option>
+              <option value="6">Level 6 (70-79%)</option>
+              <option value="5">Level 5 (60-69%)</option>
+              <option value="4">Level 4 (50-59%)</option>
+              <option value="3">Level 3 (40-49%)</option>
+              <option value="2">Level 2 (30-39%)</option>
+              <option value="1">Level 1 (0-29%)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="submit-btn">Find My Courses</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+      <div class="section-container">
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps-container">
+          <div class="progress-line" id="progressLine"></div>
+
+          <div class="step" data-step="1">
+            <div class="step-icon">✏️</div>
+            <div class="step-content">
+              <h3 class="step-title">Step 1: Input Your Subjects and Marks</h3>
+              <p class="step-description">
+                Begin by entering your subjects and marks in the provided
+                fields. This will help us determine which courses you qualify
+                for based on your academic performance.
+              </p>
+            </div>
+          </div>
+
+          <div class="step" data-step="2">
+            <div class="step-icon">📋</div>
+            <div class="step-content">
+              <h3 class="step-title">Step 2: View Qualified Courses</h3>
+              <p class="step-description">
+                Once you have entered your details, the system will display a
+                list of university courses that match your qualifications. You
+                can browse through the options to find the best fit for you.
+              </p>
+            </div>
+          </div>
+
+          <div class="step" data-step="3">
+            <div class="step-icon">🔖</div>
+            <div class="step-content">
+              <h3 class="step-title">Step 3: Save and Compare</h3>
+              <p class="step-description">
+                Bookmark the courses you are interested in to compare them
+                later. This feature allows you to keep track of your preferred
+                options and make an informed decision.
+              </p>
+            </div>
+          </div>
+
+          <div class="step" data-step="4">
+            <div class="step-icon">🎓</div>
+            <div class="step-content">
+              <h3 class="step-title">Step 4: Apply to Your Chosen Courses</h3>
+              <p class="step-description">
+                Once you have selected the courses that best suit your academic
+                goals, follow the provided links to apply directly to the
+                universities. Good luck!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="youtube-cta">
+          <a href="https://youtube.com" target="_blank" class="youtube-btn">
+            Want to learn more? Check out YouTube
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq">
+      <div class="faq-container">
+        <div class="faq-image">
+          <img
+            src="public/images/design-mode/faq_graphic.jpg"
+            alt="FAQ Illustration"
+          />
+        </div>
+        <div class="faq-content">
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <div class="faq-list">
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>What is FindMyUni?</span>
+                <div class="faq-icon">
+                  <svg width="14" height="9" viewBox="0 0 16 10" fill="none">
+                    <path
+                      d="M1 1L8 8L15 1"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+              </div>
+              <div class="faq-answer">
+                FindMyUni is a platform designed to help students discover
+                university courses they qualify for based on their marks and
+                subjects. We provide comprehensive information on various
+                university programs, entry requirements, and career prospects.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>Why choose FindMyUni?</span>
+                <div class="faq-icon">
+                  <svg width="14" height="9" viewBox="0 0 16 10" fill="none">
+                    <path
+                      d="M1 1L8 8L15 1"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+              </div>
+              <div class="faq-answer">
+                FindMyUni simplifies the university search process by matching
+                your academic performance with suitable courses. We save you
+                time by filtering out courses you don't qualify for and
+                highlighting the best options for your future career.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>How to use FindMyUni?</span>
+                <div class="faq-icon">
+                  <svg width="14" height="9" viewBox="0 0 16 10" fill="none">
+                    <path
+                      d="M1 1L8 8L15 1"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+              </div>
+              <div class="faq-answer">
+                Simply enter your subjects and marks in the "Add Your Marks"
+                section, and our system will automatically show you all the
+                university courses you qualify for. You can then compare
+                courses, save your favorites, and apply directly through our
+                platform.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>Is FindMyUni free to use?</span>
+                <div class="faq-icon">
+                  <svg width="14" height="9" viewBox="0 0 16 10" fill="none">
+                    <path
+                      d="M1 1L8 8L15 1"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+              </div>
+              <div class="faq-answer">
+                Yes! FindMyUni is completely free to use. We believe every
+                student should have access to quality information about their
+                university options without any financial barriers.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>Which universities are included?</span>
+                <div class="faq-icon">
+                  <svg width="14" height="9" viewBox="0 0 16 10" fill="none">
+                    <path
+                      d="M1 1L8 8L15 1"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+              </div>
+              <div class="faq-answer">
+                FindMyUni includes all major South African universities
+                including University of Cape Town, University of Witwatersrand,
+                Stellenbosch University, University of Pretoria, and many more.
+                We regularly update our database to ensure accuracy.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+      <div class="contact-container">
+        <h2 class="contact-title">Get in Touch</h2>
+        <p class="contact-subtitle">
+          Have questions? We're here to help you find your perfect university
+          path.
+        </p>
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M3 8L10.89 13.26C11.2187 13.4793 11.6049 13.5963 12 13.5963C12.3951 13.5963 12.7813 13.4793 13.11 13.26L21 8M5 19H19C19.5304 19 20.0391 18.7893 20.4142 18.4142C20.7893 18.0391 21 17.5304 21 17V7C21 6.46957 20.7893 5.96086 20.4142 5.58579C20.0391 5.21071 19.5304 5 19 5H5C4.46957 5 3.96086 5.21071 3.58579 5.58579C3.21071 5.96086 3 6.46957 3 7V17C3 17.5304 3.21071 18.0391 3.58579 18.4142C3.96086 18.7893 4.46957 19 5 19Z"
+                  stroke="#999"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <div class="contact-details">
+              <h3>Email</h3>
+              <a href="mailto:xabisomemanii@gmail.com"
+                >xabisomemanii@gmail.com</a
+              >
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M3 5C3 3.89543 3.89543 3 5 3H8.27924C8.70967 3 9.09181 3.27543 9.22792 3.68377L10.7257 8.17721C10.8831 8.64932 10.6694 9.16531 10.2243 9.38787L7.96701 10.5165C9.06925 12.9612 11.0388 14.9308 13.4835 16.033L14.6121 13.7757C14.8347 13.3306 15.3507 13.1169 15.8228 13.2743L20.3162 14.7721C20.7246 14.9082 21 15.2903 21 15.7208V19C21 20.1046 20.1046 21 19 21H18C9.71573 21 3 14.2843 3 6V5Z"
+                  stroke="#999"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <div class="contact-details">
+              <h3>Phone</h3>
+              <a href="tel:+27736744337">+27736744337</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M3 5C3 3.89543 3.89543 3 5 3H8.27924C8.70967 3 9.09181 3.27543 9.22792 3.68377L10.7257 8.17721C10.8831 8.64932 10.6694 9.16531 10.2243 9.38787L7.96701 10.5165C9.06925 12.9612 11.0388 14.9308 13.4835 16.033L14.6121 13.7757C14.8347 13.3306 15.3507 13.1169 15.8228 13.2743L20.3162 14.7721C20.7246 14.9082 21 15.2903 21 15.7208V19C21 20.1046 20.1046 21 19 21H18C9.71573 21 3 14.2843 3 6V5Z"
+                  stroke="#999"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <div class="contact-details">
+              <h3>Github</h3>
+              <a href="https://github.com/XabisoMemani" target="_blank"
+                >@XabisoMemani</a
+              >
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M3 5C3 3.89543 3.89543 3 5 3H8.27924C8.70967 3 9.09181 3.27543 9.22792 3.68377L10.7257 8.17721C10.8831 8.64932 10.6694 9.16531 10.2243 9.38787L7.96701 10.5165C9.06925 12.9612 11.0388 14.9308 13.4835 16.033L14.6121 13.7757C14.8347 13.3306 15.3507 13.1169 15.8228 13.2743L20.3162 14.7721C20.7246 14.9082 21 15.2903 21 15.7208V19C21 20.1046 20.1046 21 19 21H18C9.71573 21 3 14.2843 3 6V5Z"
+                  stroke="#999"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <div class="contact-details">
+              <h3>LinkedIn</h3>
+              <a href="https://www.linkedin.com/in/xabiso" target="_blank"
+                >@XabisoMemani</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter" style="display: none">
+      <div class="newsletter-container">
+        <h3 class="newsletter-title">Stay updated.</h3>
+        <p class="newsletter-subtitle">Sign up for news.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input
+            type="email"
+            class="newsletter-input"
+            placeholder="Enter your email"
+            required
+          />
+          <button type="submit" class="newsletter-btn">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="about" class="footer">
+      <div class="footer-container">
+        <div class="footer-about">
+          <div class="footer-logo">FindMyUni</div>
+          <p class="footer-description">
+            Empowering South African students to discover their perfect
+            university path. We provide comprehensive information on courses,
+            requirements, and career opportunities.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#add-marks">Add Subjects</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#faq">FAQs</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Resources</h3>
+          <ul class="footer-links">
+            <li><a href="#contact">Contact Us</a></li>
+            <li><a>About Us</a></li>
+            <li><a>Privacy Policy</a></li>
+            <li><a>Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 FindMyUni. All rights reserved.</p>
+      </div>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
