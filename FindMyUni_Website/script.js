@@ -1031,6 +1031,65 @@ document.addEventListener("DOMContentLoaded", function () {
     icon.addEventListener("click", () => (window.location.href = "login.html"));
   }
 
+  // Mobile menu toggle functionality
+  const menuToggle = document.querySelector(".menu-toggle");
+  const mobileMenu = document.getElementById("mobileMenu");
+  const mobileMenuOverlay = document.getElementById("mobileMenuOverlay");
+  const mobileMenuLinks = document.querySelectorAll(".mobile-menu-links a");
+  const mobileMenuSignIn = document.querySelector(".mobile-menu-signin a");
+  const mobileMenuProfile = document.querySelector(".mobile-menu-profile");
+
+  function toggleMobileMenu() {
+    const isActive = mobileMenu.classList.contains("active");
+    menuToggle.classList.toggle("active", !isActive);
+    mobileMenu.classList.toggle("active", !isActive);
+    mobileMenuOverlay.classList.toggle("active", !isActive);
+    document.body.style.overflow = !isActive ? "hidden" : "";
+  }
+
+  function closeMobileMenu() {
+    menuToggle.classList.remove("active");
+    mobileMenu.classList.remove("active");
+    mobileMenuOverlay.classList.remove("active");
+    document.body.style.overflow = "";
+  }
+
+  if (menuToggle && mobileMenu && mobileMenuOverlay) {
+    menuToggle.addEventListener("click", toggleMobileMenu);
+    mobileMenuOverlay.addEventListener("click", closeMobileMenu);
+
+    // Close menu when clicking on a link
+    mobileMenuLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        closeMobileMenu();
+      });
+    });
+
+    // Make profile icon and sign in text clickable
+    if (mobileMenuSignIn) {
+      mobileMenuSignIn.addEventListener("click", () => {
+        closeMobileMenu();
+      });
+    }
+
+    if (mobileMenuProfile) {
+      mobileMenuProfile.style.cursor = "pointer";
+      mobileMenuProfile.addEventListener("click", () => {
+        closeMobileMenu();
+        if (!window.location.pathname.includes("login.html")) {
+          window.location.href = "login.html";
+        }
+      });
+    }
+
+    // Close menu on escape key
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && mobileMenu.classList.contains("active")) {
+        closeMobileMenu();
+      }
+    });
+  }
+
   // Initialize "How It Works" animations
   window.addEventListener("scroll", updateStepsAnimation);
   updateStepsAnimation();
